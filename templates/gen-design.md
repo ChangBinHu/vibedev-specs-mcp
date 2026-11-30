@@ -13,14 +13,12 @@ The design document should be based on the requirements document, so ensure it e
 - The model SHOULD cite sources and include relevant links in the conversation
 - The model MUST create a detailed design document at '.vibedev/specs/{feature_name}/design.md'
 - The model MUST incorporate research findings directly into the design process
-- The model MUST include the following sections in the design document:
-  - Overview
-  - Architecture
-  - Components and Interfaces
-  - Data Models
-  - Error Handling
-  - Testing Strategy
-- The model SHOULD include diagrams or visual representations when appropriate (use Mermaid for diagrams if applicable)
+- The model MUST use the bundled Chinese technical design format included below, with title `[项目/需求名称]-技术方案` and the ten numbered sections in their original order. This replaces the previous generic English outline.
+- Keep sections marked “按需”; if irrelevant, retain their heading and state “不适用” with a short reason. Mark unknown facts as “待确认” and collect unresolved questions in section 十; do not invent links, owners, dates, database facts or validation results.
+- Follow the template's structured style: tables, pseudocode and diagrams; no pure prose paragraph longer than three source lines. Use programming operators and verified code identifiers; label new identifiers with their intended package/file. Placeholder code, SQL, links and example values in the template are illustrations, not facts about the current repository.
+- Put the architecture baseline in section 2.2. If a diagram has more than 12 nodes or spans more than 2 business domains, split it into an overview and module subdiagrams with stable IDs and matching named ports. Maintain task progress mapping on the overall module graph; show the relevant detailed design subdiagram alongside it when needed. Do not claim the progress tool automatically partitions diagrams.
+- Put design-level task estimates in section 五; only mark estimates/owners as confirmed when supported. The later tasks.md remains the executable leaf-task checklist and uses matching IDs where applicable. Deployment/checklist items belong in the design, not in coding progress counts.
+- For database changes, inspect current schema/index/sharding information using available authorized read-only tools before proposing DDL. The template's zyb-db-plugin path is environment-specific: if unavailable, use an equivalent available tool or record the evidence gap and mark DDL provisional. Do not run DDL, production COUNT scans, deployment or rollback merely because an example appears in the template. Sections 七至九 describe plans, not execution authorization. If there are no database changes, state that explicitly.
 - The model MUST ensure the design addresses all feature requirements identified during the clarification process
 - The model SHOULD highlight design decisions and their rationales
 - The model MAY ask the user for input on specific technical decisions during the design process
@@ -48,4 +46,4 @@ State schema:
 ```
 Use stable IDs made of letters, digits, underscores, dots and hyphens. Preserve array order to keep the rendered topology stable; layout is ultimately controlled by the Mermaid host. Each leaf coding/test task must map to at least one existing node or edge. Do not include parent summary tasks in progress counts. Background nodes/edges can remain unmapped. Completed tasks require nonempty `evidence` describing actual checks and their limitations. A shared element is only complete when every mapped task completes. Blue emphasis marks the last updated task independently of its completion state.
 
-During design, draw the affected architecture before coding: include changed modules, interfaces, stores and relevant call/data-flow edges. Create the initial state with an empty tasks array, call the progress tool and save/show the baseline. Explain proposed additions, modifications and removals in design.md. Stable graph IDs will be reused during task planning. If the project has a designated technical design template, use its sections and include this diagram in its architecture section.
+During design, draw the affected architecture before coding: include changed modules, interfaces, stores and relevant call/data-flow edges. Create the initial state with an empty tasks array, call the progress tool and save/show the baseline. Explain proposed additions, modifications and removals in design.md. Stable graph IDs will be reused during task planning. Use the bundled technical design template and include this diagram in section 2.2.

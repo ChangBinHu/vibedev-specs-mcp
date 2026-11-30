@@ -4,6 +4,8 @@ English | [简体中文](README_zh.md)
 
 This repository was recovered from the `vibedev-specs-mcp@0.1.4` npm package by yinwm. It has no upstream Git history. Original package metadata and documentation are retained below for attribution; the original GitHub repository was unavailable when this copy was created.
 
+The design stage bundles the [Chinese technical design template](templates/technical-design.md), preserving its ten-section structure and placing architecture diagrams in section 2.2.
+
 This version adds task-to-architecture mapping, node/edge highlighting, shared-component progress aggregation and resumable JSON state. See [usage and limitations](docs/architecture-progress.md) and [diagram example](examples/architecture.md).
 
 Build this checkout with `npm ci && npm run build`; run `npm test` for unit and stdio MCP checks. Configure your MCP client with command `node` and an absolute path to this checkout's `dist/index.js` as its argument. The original `npx vibedev-specs-mcp@latest` command below does **not** load this extension.

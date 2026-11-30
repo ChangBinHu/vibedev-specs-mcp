@@ -167,7 +167,7 @@ npm test       # 构建，并运行单元测试与 stdio MCP 集成测试
 | `src/server.ts` | MCP 工具注册与调用分发 |
 | `tests/` | 自动化验证 |
 
-需要接入团队的技术方案模板，可以从 `templates/gen-design.md` 入手。更多说明见 [架构进度文档](docs/architecture-progress.md)。
+设计阶段默认使用 [指定技术方案模板](templates/technical-design.md)，按背景与目标、方案设计、数据模型、接口、任务拆分、测试、上线节奏、回滚、上线 CheckList、待确认这十节生成；架构进度图放在 2.2 节。模板原文单独保存，设计工具会把全文返回给 AI，无需访问本机下载目录。需要调整格式时修改 `templates/technical-design.md`，流程约束位于 `templates/gen-design.md`。更多说明见 [架构进度文档](docs/architecture-progress.md)。
 
 ## 来源与许可证
 

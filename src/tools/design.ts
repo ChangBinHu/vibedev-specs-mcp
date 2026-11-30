@@ -16,7 +16,9 @@ export async function designStart(
     feature_name,
     session_id
   });
-  
+
+  const technicalDesign = await readTemplate('technical-design.md');
+
   return `# 📝 Design Documentation Stage (3/5)
 
 ## Feature: ${feature_name}
@@ -31,6 +33,12 @@ export async function designStart(
 ---
 
 ${template}
+
+---
+
+## 指定技术方案格式（完整模板）
+
+${technicalDesign}
 
 ---
 
