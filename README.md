@@ -1,5 +1,7 @@
 # VibeDev Specs MCP — Architecture Progress Extension
 
+English | [简体中文](README_zh.md)
+
 This repository was recovered from the `vibedev-specs-mcp@0.1.4` npm package by yinwm. It has no upstream Git history. Original package metadata and documentation are retained below for attribution; the original GitHub repository was unavailable when this copy was created.
 
 This version adds task-to-architecture mapping, node/edge highlighting, shared-component progress aggregation and resumable JSON state. See [usage and limitations](docs/architecture-progress.md) and [diagram example](examples/architecture.md).
