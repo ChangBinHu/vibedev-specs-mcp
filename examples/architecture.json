@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "api",
+      "label": "聊天接口"
+    },
+    {
+      "id": "chat",
+      "label": "聊天服务"
+    },
+    {
+      "id": "quota",
+      "label": "额度校验"
+    },
+    {
+      "id": "redis",
+      "label": "Redis"
+    },
+    {
+      "id": "llm",
+      "label": "模型调用"
+    }
+  ],
+  "edges": [
+    {
+      "id": "entry",
+      "from": "api",
+      "to": "chat",
+      "label": "请求"
+    },
+    {
+      "id": "check",
+      "from": "chat",
+      "to": "quota",
+      "label": "校验额度"
+    },
+    {
+      "id": "cache",
+      "from": "quota",
+      "to": "redis",
+      "label": "读取额度"
+    },
+    {
+      "id": "generate",
+      "from": "chat",
+      "to": "llm",
+      "label": "生成回复"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "1",
+      "title": "实现额度校验",
+      "node_ids": [
+        "quota",
+        "redis"
+      ],
+      "edge_ids": [
+        "check",
+        "cache"
+      ],
+      "status": "completed",
+      "evidence": "演示数据：实际需求执行时必须填写真实验证结果"
+    },
+    {
+      "id": "2",
+      "title": "接入模型生成",
+      "node_ids": [
+        "llm"
+      ],
+      "edge_ids": [
+        "generate"
+      ],
+      "status": "pending"
+    }
+  ],
+  "focus_task_id": "1"
+}
